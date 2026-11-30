@@ -1,4 +1,6 @@
-imagemagick:: exiftool # convert-to-srgb script requires exiftool
+# convert-to-srgb script requires exiftool
+# auto_levels function requires exiftool & cjpegli
+imagemagick:: exiftool jpeg-tools
 	$(PRINT)
 ifdef PACMAN
 	$(PACMAN) imagemagick
