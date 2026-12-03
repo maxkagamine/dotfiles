@@ -4,6 +4,7 @@
 # shellcheck shell=bash
 
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DOTNET_NOLOGO=1
 
 _dotnet_bash_complete() {
   local cur="${COMP_WORDS[COMP_CWORD]}"
