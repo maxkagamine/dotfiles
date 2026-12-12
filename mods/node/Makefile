@@ -1,16 +1,13 @@
-ifdef PACMAN
-
-node::
-	$(PRINT)
-	$(PACMAN) nodejs npm
-
-else
-
+ifndef PACMAN
 NODE_VERSION:=$(shell wget -qO- https://nodejs.org/dist/index.tab | sed '2q;d' | cut -f1)
+endif
 
 node::
 	$(PRINT)
-ifeq "$(shell node --version 2>/dev/null)" "$(NODE_VERSION)"
+
+ifdef PACMAN
+	$(PACMAN) nodejs npm
+else ifeq "$(shell node --version 2>/dev/null)" "$(NODE_VERSION)"
 	$(info Latest node version already installed)
 else
 	$(info Installing node $(NODE_VERSION))
@@ -19,6 +16,10 @@ else
 		tar xfJ - -C ~/.local --strip-components=1 node-$(NODE_VERSION)-linux-x64/{bin,lib}
 endif
 
+# Don't use pacman to install pnpm; it doesn't like being installed as root
+ifeq "$(shell command -v pnpm 2>/dev/null)" ""
+	curl -fsSL https://get.pnpm.io | PNPM_NO_MODIFY_PATH=1 sh -
+else
+	pnpm self-update
 endif
-
 

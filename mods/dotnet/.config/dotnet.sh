@@ -3,6 +3,10 @@
 #
 # shellcheck shell=bash
 
+if [[ ":$PATH:" != *":$HOME/.dotnet/tools:"* ]]; then
+  PATH="$HOME/.dotnet/tools:$PATH"
+fi
+
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_NOLOGO=1
 

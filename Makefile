@@ -4,13 +4,8 @@ MAKEFLAGS+=--always-make # This makes all targets "phony"
 APT:=$(shell command -v apt 2>/dev/null)
 PRINT=$(info $(shell printf '\e[32m%-*s\e[m\n' $$(tput cols) $@ | perl -pe 's/(?<= ) /─/g'))
 
-ifeq "$(findstring :$(HOME)/.local/bin:,:$(PATH):)" ""
-export PATH:=$(HOME)/.local/bin:$(PATH)
-endif
-
-ifeq "$(findstring :$(HOME)/.cargo/bin:,:$(PATH):)" ""
-export PATH:=$(HOME)/.cargo/bin:$(PATH)
-endif
+export PATH:=$(HOME)/.local/share/pnpm/bin:$(HOME)/.dotnet/tools:$(HOME)/.cargo/bin:$(HOME)/.local/bin:$(shell \
+	perl -e 'my %s; print join(":", grep { !m{^/home/} && !$$s{$$_}++ } split /:/, $$ENV{PATH}), "\n"')
 
 ifneq "$(shell command -v pacman 2>/dev/null)" ""
 PACMAN:=sudo pacman -S --noconfirm --needed
