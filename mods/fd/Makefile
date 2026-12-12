@@ -5,5 +5,5 @@ fd::
 else
 fd:: cargo
 	$(PRINT)
-	cargo install fd-find
+	cargo install --locked fd-find
 endif

@@ -5,5 +5,5 @@ bat::
 else
 bat:: cargo
 	$(PRINT)
-	cargo install bat
+	cargo install --locked bat
 endif

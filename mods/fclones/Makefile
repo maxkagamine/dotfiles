@@ -5,5 +5,5 @@ fclones::
 else
 fclones:: cargo
 	$(PRINT)
-	cargo install fclones
+	cargo install --locked fclones
 endif

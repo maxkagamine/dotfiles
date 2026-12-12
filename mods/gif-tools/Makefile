@@ -10,5 +10,5 @@ ifdef APT
 else
 	$(warning Skipping gifsicle, no apt-get)
 endif
-	cargo install gifski
+	cargo install --locked gifski
 endif
