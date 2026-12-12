@@ -93,3 +93,21 @@ if . /usr/share/bash-completion/completions/git 2>/dev/null; then
   __git_complete gpl _git_pull
   __git_complete gr _git_rebase
 fi
+
+# Some formatters & linters (like oxfmt/oxlint) don't respect the global
+# gitignore (despite reading the repo-specific one), which can result in --fix
+# clobbering untracked personal files (!!!), or lint errors in files not even
+# part of the repo causing a build to fail.
+#
+# https://github.com/oxc-project/oxc/issues/22155
+#
+__add_stuff_to_git_exclude() {
+  local git_dir
+  if git_dir=$(git rev-parse --git-dir 2>/dev/null) && ! grep -q '^/_stuff/$' "$git_dir/info/exclude"; then
+    echo '/_stuff/' >> "$git_dir/info/exclude"
+  fi
+}
+
+if [[ ${preexec_functions[*]} != *__add_stuff_to_git_exclude* ]]; then
+  preexec_functions+=(__add_stuff_to_git_exclude)
+fi
