@@ -1,8 +1,9 @@
 jpeg-tools::
 	$(PRINT)
-ifndef PACMAN
-	$(error jpeg-tools install requires pacman)
+ifndef PARU
+	$(error jpeg-tools install requires paru)
 endif
-# libjxl provides cjpegli; libjpeg-turbo provides jpegtran. Both are indirect
-# deps of ffmpeg & mediainfo, but I want to make them explicit.
-	$(PACMAN) libjxl libjpeg-turbo
+# libjpeg-turbo provides jpegtran. jpegli-git comes from AUR.
+# Both libjxl and libjpeg-turbo are indirect deps of ffmpeg & mediainfo, but I
+# want to make them explicit.
+	$(PARU) libjxl libjpeg-turbo jpegli-git

@@ -1,7 +1,7 @@
-ifdef PACMAN
+ifdef PARU
 bat::
 	$(PRINT)
-	$(PACMAN) bat
+	$(PARU) bat
 else
 bat:: cargo
 	$(PRINT)

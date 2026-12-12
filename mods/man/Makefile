@@ -1,7 +1,7 @@
 man::
 	$(PRINT)
-ifndef PACMAN
-	$(error man install requires pacman)
+ifndef PARU
+	$(error man install requires paru)
 endif
-	$(PACMAN) man-db man-pages
+	$(PARU) man-db man-pages
 	sudo mandb -q

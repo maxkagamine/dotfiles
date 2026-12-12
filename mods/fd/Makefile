@@ -1,7 +1,7 @@
-ifdef PACMAN
+ifdef PARU
 fd::
 	$(PRINT)
-	$(PACMAN) fd
+	$(PARU) fd
 else
 fd:: cargo
 	$(PRINT)

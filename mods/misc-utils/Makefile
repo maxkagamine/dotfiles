@@ -18,7 +18,7 @@ MISC_UTILS_PACKAGES+=bc
 
 misc-utils:: $(MISC_UTILS_TARGETS)
 	$(PRINT)
-ifndef PACMAN
-	$(error misc-utils install requires pacman)
+ifndef PARU
+	$(error misc-utils install requires paru)
 endif
-	$(PACMAN) $(MISC_UTILS_PACKAGES)
+	$(PARU) $(MISC_UTILS_PACKAGES)

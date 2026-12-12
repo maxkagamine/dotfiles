@@ -1,12 +1,12 @@
-ifndef PACMAN
+ifndef PARU
 NODE_VERSION:=$(shell wget -qO- https://nodejs.org/dist/index.tab | sed '2q;d' | cut -f1)
 endif
 
 node::
 	$(PRINT)
 
-ifdef PACMAN
-	$(PACMAN) nodejs npm
+ifdef PARU
+	$(PARU) nodejs npm
 else ifeq "$(shell node --version 2>/dev/null)" "$(NODE_VERSION)"
 	$(info Latest node version already installed)
 else

@@ -1,6 +1,6 @@
 xdelta3::
 	$(PRINT)
-ifndef PACMAN
-	$(error xdelta3 install requires pacman)
+ifndef PARU
+	$(error xdelta3 install requires paru)
 endif
-	$(PACMAN) xdelta3
+	$(PARU) xdelta3

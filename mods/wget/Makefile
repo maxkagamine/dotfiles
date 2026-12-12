@@ -1,6 +1,6 @@
 wget::
 	$(PRINT)
-ifndef PACMAN
-	$(error wget install requires pacman)
+ifndef PARU
+	$(error wget install requires paru)
 endif
-	$(PACMAN) wget
+	$(PARU) wget

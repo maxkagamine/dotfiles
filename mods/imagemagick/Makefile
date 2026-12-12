@@ -2,8 +2,8 @@
 # auto_levels function requires exiftool & cjpegli
 imagemagick:: exiftool jpeg-tools
 	$(PRINT)
-ifdef PACMAN
-	$(PACMAN) imagemagick
+ifdef PARU
+	$(PARU) imagemagick
 else
 # ImageMagick 7 (https://softcreatr.github.io/imei/)
 	curl -fsSL https://raw.githubusercontent.com/SoftCreatR/imei/main/imei.sh | sudo bash - | sed 's/\o033c//'

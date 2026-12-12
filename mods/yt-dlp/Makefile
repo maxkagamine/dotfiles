@@ -1,7 +1,7 @@
 yt-dlp::
 	$(PRINT)
-ifndef PACMAN
-	$(error yt-dlp mod needs pacman to install deno)
+ifndef PARU
+	$(error yt-dlp mod needs paru to install deno)
 endif
 
 # yt-dlp = Platform-independent zipimport binary - missing curl_cffi needed to
@@ -35,4 +35,4 @@ endif
 #
 # [0]: https://github.com/yt-dlp/yt-dlp/wiki/EJS
 # [1]: https://nodejs.org/api/permissions.html
-	$(PACMAN) deno
+	$(PARU) deno

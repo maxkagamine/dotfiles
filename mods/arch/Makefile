@@ -1,6 +1,6 @@
 arch::
 	$(PRINT)
-ifndef PACMAN
+ifndef PARU
 	$(error arch requires arch)
 endif
-	$(PACMAN) pacman-contrib
+	$(PARU) pacman-contrib

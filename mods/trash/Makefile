@@ -1,7 +1,7 @@
-ifdef PACMAN
+ifdef PARU
 trash::
 	$(PRINT)
-	$(PACMAN) trash-cli
+	$(PARU) trash-cli
 else
 trash:: python
 	$(PRINT)

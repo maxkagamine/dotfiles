@@ -95,12 +95,12 @@ else ifdef APT
 	sudo groupadd -f docker
 	sudo usermod -aG docker $(USER)
 	docker completion bash | sudo tee /etc/bash_completion.d/docker > /dev/null
-else ifdef PACMAN
-	$(PACMAN) docker docker-buildx docker-compose pigz dive
+else ifdef PARU
+	$(PARU) docker docker-buildx docker-compose pigz dive
 	sudo usermod -aG docker $(USER)
 	sudo systemctl enable --now docker.service
 else
-	$(error docker install requires apt or pacman)
+	$(error docker install requires apt or paru)
 endif
 
 	mkdir -p ~/.docker
@@ -114,10 +114,10 @@ docker-credential-wincred:
 
 unbuffer: # Used in docker.sh
 	$(PRINT)
-ifdef PACMAN
-	$(PACMAN) expect
+ifdef PARU
+	$(PARU) expect
 else ifdef APT
 	sudo apt-get install -qy expect
 else
-	$(warning skipping unbuffer, no apt or pacman)
+	$(warning skipping unbuffer, no apt or paru)
 endif

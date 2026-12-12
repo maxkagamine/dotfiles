@@ -1,6 +1,6 @@
 mediainfo::
 	$(PRINT)
-ifndef PACMAN
-	$(error mediainfo install requires pacman)
+ifndef PARU
+	$(error mediainfo install requires paru)
 endif
-	$(PACMAN) mediainfo
+	$(PARU) mediainfo

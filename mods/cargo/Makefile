@@ -1,10 +1,11 @@
 cargo::
 	$(PRINT)
-	curl -fsSL https://sh.rustup.rs | sh -s -- -q -y --no-modify-path
-ifdef PACMAN
-	$(PACMAN) mingw-w64-gcc
+ifdef PARU
+	$(PARU) rustup mingw-w64-gcc
+	rustup default stable
 	rustup target add x86_64-pc-windows-gnu
 	cargo install cargo-expand
 else
-	$(warning no pacman, not setting up rust dev environment)
+	curl -fsSL https://sh.rustup.rs | sh -s -- -q -y --no-modify-path
+	$(warning no paru, not setting up rust dev environment)
 endif

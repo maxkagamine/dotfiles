@@ -8,7 +8,8 @@ export PATH:=$(HOME)/.local/share/pnpm/bin:$(HOME)/.dotnet/tools:$(HOME)/.cargo/
 	perl -e 'my %s; print join(":", grep { !m{^/home/} && !$$s{$$_}++ } split /:/, $$ENV{PATH}), "\n"')
 
 ifneq "$(shell command -v pacman 2>/dev/null)" ""
-PACMAN:=sudo pacman -S --noconfirm --needed
+# Base target below will install paru
+PARU:=paru -S --noconfirm --needed
 endif
 
 BASHRC_FILES:=mods/bash/.bashrc $(wildcard mods/*/.config/bashrc.d/*)
@@ -98,27 +99,34 @@ server: \
 # Create targets for each mod. Double colon targets are separate targets with
 # the same name that run in series; this lets mods define additional install
 # steps or depend upon other mods via their included Makefile.
-$(notdir $(wildcard mods/*)):: stow
+$(notdir $(wildcard mods/*)):: base
 	$(PRINT)
 	stow $@
 
 include mods/*/Makefile
 
-# Install stow
-stow:
+# Install base prerequisites
+base:
 	$(PRINT)
 ifdef APT
 	sudo apt-get update -qq
 	sudo apt-get install -qy stow
-else ifdef PACMAN
+else ifdef PARU
+# Install paru first if not installed
+ifeq "$(shell command -v paru 2>/dev/null)" ""
+	rm -rf /tmp/paru
+	git clone https://aur.archlinux.org/paru-bin.git /tmp/paru
+	makepkg -D /tmp/paru -sir --noconfirm --needed
+	rm -rf /tmp/paru
+endif
 # Perform a system upgrade before starting to make sure there are no outdated
 # package dependencies (Arch is designed to update everything in unison, so
 # pacman -S pkg won't simply update pkg's dependencies [0]). Updating the
 # keyring first to avoid a (rare but confusing) "invalid or corrupted package
-# (PGP signature)" error.
+# (PGP signature)" error. [1]
 # [0]: https://wiki.archlinux.org/title/System_maintenance#Partial_upgrades_are_unsupported
 # [1]: https://bbs.archlinux.org/viewtopic.php?id=280650
-	$(PACMAN) -y archlinux-keyring && $(PACMAN) -u stow
+	$(PARU) -y archlinux-keyring && $(PARU) -u stow
 else
 # https://gist.github.com/maxkagamine/7e3741b883a272230eb451bdd84a8e23
 # MAKEFLAGS need to be reset to prevent weird behavior in stow's Makefile
@@ -137,10 +145,10 @@ ifeq "$(shell command -v inotifywait 2>/dev/null)" ""
 	$(info Installing inotifywait...)
 ifdef APT
 	@sudo apt-get install -y inotify-tools >/dev/null
-else ifdef PACMAN
-	@$(PACMAN) inotify-tools
+else ifdef PARU
+	@$(PARU) inotify-tools
 else
-	$(error inotifywait install requires apt or pacman)
+	$(error inotifywait install requires apt or paru)
 endif
 endif
 	@while $(MAKE) test; inotifywait -qre close_write mods; do :; done
@@ -158,10 +166,10 @@ endif
 ifeq "$(shell command -v dot 2>/dev/null)" ""
 ifdef APT
 	sudo apt-get install -y graphviz
-else ifdef PACMAN
-	$(PACMAN) graphviz
+else ifdef PARU
+	$(PARU) graphviz
 else
-	$(error graphviz install requires apt or pacman)
+	$(error graphviz install requires apt or paru)
 endif
 endif
 	make -Bnd tamriel sovngarde | \

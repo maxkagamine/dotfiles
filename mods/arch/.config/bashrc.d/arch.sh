@@ -32,7 +32,7 @@ pacwtf() {
   installed=$(pacman -Qe | cut -d' ' -f1 | sort)
   listed=$( {
     fd 'Makefile' "$DOTFILES_DIR" -X grep -Poh \
-      '(?<=\$\(PACMAN\) |MISC_UTILS_PACKAGES\+=).*' | grep -vF '$' | tr ' ' $'\n'
+      '(?<=\$\(PARU\) |MISC_UTILS_PACKAGES\+=).*' | grep -vF '$' | tr ' ' $'\n'
 
     echo 'stow'
     echo 'libnvidia-container' # See docker mod

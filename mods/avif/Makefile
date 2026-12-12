@@ -1,7 +1,7 @@
 avif::
 	$(PRINT)
-ifndef PACMAN
-	$(error avif install requires pacman)
+ifndef PARU
+	$(error avif install requires paru)
 endif
 # libavif provides avifenc
-	$(PACMAN) libavif
+	$(PARU) libavif

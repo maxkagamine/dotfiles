@@ -1,7 +1,7 @@
 rclone::
 	$(PRINT)
-ifdef PACMAN
-	$(PACMAN) rclone
+ifdef PARU
+	$(PARU) rclone
 else
 # Exits with 3 if latest already installed
 	curl -fsSL https://rclone.org/install.sh | sudo bash || [[ $$? == 3 ]]

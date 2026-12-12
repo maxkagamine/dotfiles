@@ -1,6 +1,6 @@
 whois::
 	$(PRINT)
-ifndef PACMAN
-	$(error whois install requires pacman)
+ifndef PARU
+	$(error whois install requires paru)
 endif
-	$(PACMAN) whois
+	$(PARU) whois

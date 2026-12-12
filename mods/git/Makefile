@@ -1,7 +1,7 @@
 git::
 	$(PRINT)
-ifdef PACMAN
-	$(PACMAN) git-filter-repo
+ifdef PARU
+	$(PARU) git-filter-repo
 else
-	$(warning skipping git-filter-repo install, no pacman)
+	$(warning skipping git-filter-repo install, no paru)
 endif

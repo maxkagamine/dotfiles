@@ -1,6 +1,6 @@
 qr::
 	$(PRINT)
-ifndef PACMAN
-	$(error qr install requires pacman)
+ifndef PARU
+	$(error qr install requires paru)
 endif
-	$(PACMAN) zbar
+	$(PARU) zbar

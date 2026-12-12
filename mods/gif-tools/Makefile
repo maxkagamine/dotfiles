@@ -1,7 +1,7 @@
-ifdef PACMAN
+ifdef PARU
 gif-tools::
 	$(PRINT)
-	$(PACMAN) gifsicle gifski
+	$(PARU) gifsicle gifski
 else
 gif-tools:: cargo
 	$(PRINT)

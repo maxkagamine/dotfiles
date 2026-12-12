@@ -2,8 +2,8 @@ FZF_VERSION:=0.54.0
 
 fzf:: fd
 	$(PRINT)
-ifdef PACMAN
-	$(PACMAN) fzf
+ifdef PARU
+	$(PARU) fzf
 else
 	$(info Downloading fzf v$(FZF_VERSION))
 	curl -fsSL https://github.com/junegunn/fzf/releases/download/v$(FZF_VERSION)/fzf-$(FZF_VERSION)-linux_amd64.tar.gz | \

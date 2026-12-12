@@ -2,8 +2,8 @@ exiftool::
 	$(PRINT)
 ifdef APT
 	sudo apt-get install -qy libimage-exiftool-perl
-else ifdef PACMAN
-	$(PACMAN) perl-image-exiftool
+else ifdef PARU
+	$(PARU) perl-image-exiftool
 else
-	$(error exiftool install requires apt or pacman)
+	$(error exiftool install requires apt or paru)
 endif

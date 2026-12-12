@@ -1,7 +1,7 @@
 json-tools:: python
 	$(PRINT)
-ifdef PACMAN
-	$(PACMAN) jq fx yq
+ifdef PARU
+	$(PARU) jq fx yq
 else
 	sudo curl -fsSL https://github.com/stedolan/jq/releases/latest/download/jq-linux64 \
 		-o /usr/local/bin/jq

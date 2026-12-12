@@ -16,8 +16,8 @@ ifeq "$(shell echo $${HOSTNAME,,})" "sovngarde"
 	done
 else ifdef APT
 	sudo apt-get install -qy mkvtoolnix
-else ifdef PACMAN
-	$(PACMAN) mkvtoolnix-cli
+else ifdef PARU
+	$(PARU) mkvtoolnix-cli
 else
-	$(error mkvtoolnix install requires apt or pacman)
+	$(error mkvtoolnix install requires apt or paru)
 endif

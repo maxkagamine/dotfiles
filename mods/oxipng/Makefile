@@ -1,9 +1,9 @@
 oxipng::
 	$(PRINT)
-ifdef PACMAN
-	$(PACMAN) oxipng
+ifdef PARU
+	$(PARU) oxipng
 else ifdef APT
 	sudo apt-get install -qy oxipng
 else
-	$(error oxipng install requires apt or pacman)
+	$(error oxipng install requires apt or paru)
 endif

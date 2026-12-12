@@ -1,5 +1,5 @@
-ifdef PACMAN
+ifdef PARU
 bash::
 	$(PRINT)
-	$(PACMAN) bash-completion
+	$(PARU) bash-completion
 endif

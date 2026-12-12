@@ -1,6 +1,6 @@
 archive-tools::
 	$(PRINT)
-ifndef PACMAN
-	$(error archive-tools install requires pacman)
+ifndef PARU
+	$(error archive-tools install requires paru)
 endif
-	$(PACMAN) 7zip zip unzip
+	$(PARU) 7zip zip unzip

@@ -4,12 +4,12 @@ ifeq "$(shell echo $${HOSTNAME,,})" "sovngarde"
 # python and python-pip installed manually via packages in /boot/extra
 	ln -sf /usr/bin/python3 /usr/bin/python
 	pip install pipx
-else ifdef PACMAN
-	$(PACMAN) python python-pip python-pipx
+else ifdef PARU
+	$(PARU) python python-pip python-pipx
 else ifdef APT
 	sudo apt-get install -qy python-is-python3 python3-pip python3-venv pipx
 else
-	$(error python install requires pacman or apt)
+	$(error python install requires paru or apt)
 endif
 
 # If python was upgraded to a newer version, the symlinks in pipx's venvs will

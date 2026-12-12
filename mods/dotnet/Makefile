@@ -1,6 +1,6 @@
 dotnet::
 	$(PRINT)
-ifndef PACMAN
-	$(error dotnet install requires pacman)
+ifndef PARU
+	$(error dotnet install requires paru)
 endif
-	$(PACMAN) dotnet-sdk
+	$(PARU) dotnet-sdk

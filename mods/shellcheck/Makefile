@@ -1,9 +1,9 @@
 shellcheck::
 	$(PRINT)
-ifdef PACMAN
-	$(PACMAN) shellcheck
+ifdef PARU
+	$(PARU) shellcheck
 else ifdef APT
 	sudo apt-get install -qy shellcheck
 else
-	$(error shellcheck install requires apt or pacman)
+	$(error shellcheck install requires apt or paru)
 endif

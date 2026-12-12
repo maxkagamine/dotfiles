@@ -1,7 +1,7 @@
-ifdef PACMAN
+ifdef PARU
 fclones::
 	$(PRINT)
-	$(PACMAN) fclones
+	$(PARU) fclones
 else
 fclones:: cargo
 	$(PRINT)

@@ -8,23 +8,23 @@
       "\t$0"
     ]
   },
-  "Require pacman": {
+  "Require paru": {
     "prefix": "ifndef",
     "scope": "makefile",
     "body": [
-      "ifndef PACMAN",
-      "\t\\$(error ${TM_DIRECTORY/^.+\\/(.*)$/$1/} install requires pacman)",
+      "ifndef PARU",
+      "\t\\$(error ${TM_DIRECTORY/^.+\\/(.*)$/$1/} install requires paru)",
       "endif",
     ]
   },
-  "Check if pacman": {
+  "Check if paru": {
     "prefix": "ifdef",
     "scope": "makefile",
     "body": [
-      "ifdef PACMAN",
+      "ifdef PARU",
       "\t$0",
       "else",
-      "\t\\$(error ${TM_DIRECTORY/^.+\\/(.*)$/$1/} install requires pacman)",
+      "\t\\$(error ${TM_DIRECTORY/^.+\\/(.*)$/$1/} install requires paru)",
       "endif",
     ]
   },
@@ -35,11 +35,11 @@
       "sudo apt-get install -qy "
     ]
   },
-  "Pacman: Install package": {
-    "prefix": "pacman",
+  "Paru: Install package": {
+    "prefix": "paru",
     "scope": "makefile",
     "body": [
-      "\\$(PACMAN) "
+      "\\$(PARU) "
     ]
   },
   "Pipx: Install package": {

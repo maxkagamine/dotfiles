@@ -1,6 +1,6 @@
 ifconfig::
 	$(PRINT)
-ifndef PACMAN
-	$(error ifconfig install requires pacman)
+ifndef PARU
+	$(error ifconfig install requires paru)
 endif
-	$(PACMAN) net-tools
+	$(PARU) net-tools

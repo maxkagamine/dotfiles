@@ -1,6 +1,6 @@
 dig::
 	$(PRINT)
-ifndef PACMAN
-	$(error dig install requires pacman)
+ifndef PARU
+	$(error dig install requires paru)
 endif
-	$(PACMAN) bind
+	$(PARU) bind
