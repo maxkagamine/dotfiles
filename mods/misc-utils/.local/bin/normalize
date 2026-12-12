@@ -1,0 +1,6 @@
+#!/usr/bin/env dotnet
+// Normalizes Unicode text given on stdin (NFC).
+//
+// `uconv -x nfc` is buggy and fails to compose several kana+dakuten pairs, such as U+3068 U+3099 (と+゛), despite
+// properly composing others, such as U+304B U+3099 (か+゛). https://unicode-org.atlassian.net/browse/ICU-22413
+Console.Out.Write(Console.In.ReadToEnd().Normalize());

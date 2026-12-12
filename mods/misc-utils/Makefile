@@ -7,6 +7,9 @@ MISC_UTILS_PACKAGES+=perl-archive-zip
 # mkanimereadme
 MISC_UTILS_TARGETS+=python
 
+# normalize
+MISC_UTILS_TARGETS+=dotnet
+
 # upscale
 MISC_UTILS_TARGETS+=imagemagick
 

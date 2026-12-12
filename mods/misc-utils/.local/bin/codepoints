@@ -1,0 +1,31 @@
+#!/usr/bin/perl
+#
+# Copyright (c) Max Kagamine
+# Licensed under the Apache License, Version 2.0
+#
+# Displays stdin as a list of Unicode codepoints. Example:
+#
+#   $ printf 'ベ べ​〜～' | codepoints
+#   U+30D8 KATAKANA LETTER HE
+#   U+3099 COMBINING KATAKANA-HIRAGANA VOICED SOUND MARK
+#   U+0020 SPACE
+#   U+3079 HIRAGANA LETTER BE
+#   U+200B ZERO WIDTH SPACE
+#   U+301C WAVE DASH
+#   U+FF5E FULLWIDTH TILDE
+#
+# Links are added if stdout is a tty (uses a Nerd Font symbol).
+#
+use strict;
+use warnings;
+use charnames ();
+use Unicode::UCD qw(charblock);
+use open qw(:std :encoding(UTF-8));
+
+while (my $line = <STDIN>) {
+  for my $c (map ord, split //, $line) {
+    my $name = charnames::viacode($c) // '<' . charblock($c) . '>';
+    my $link = -t STDOUT ? sprintf "  \e]8;;https://www.compart.com/en/unicode/U+%04X\e\\\x{f465}\e]8;;\e\\", $c : '';
+    printf "U+%04X %s%s\n", $c, $name, $link;
+  }
+}

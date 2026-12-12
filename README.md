@@ -259,11 +259,15 @@ Miscellaneous utilities:
 
 - [**append-crc**](mods/misc-utils/.local/bin/append-crc) — Adds (or updates) a file's crc32 hash to its filename.
 - [**batch-rename**](mods/misc-utils/.local/bin/batch-rename) — Helper for quickly applying a perl substitution to filenames.
+- [**codepoints**](mods/misc-utils/.local/bin/codepoints) — Displays stdin as a list of Unicode codepoints.
 - [**flatten**](mods/misc-utils/.local/bin/flatten) — Flattens the contents of a directory such that "foo/bar/file.jpg" is renamed to "foo - bar - file.jpg", with an optional prefix/suffix added to the filenames.
 - [**html-unescape**](mods/misc-utils/.local/bin/html-unescape) — Unescapes HTML entities. Useful for scraping.
-- [**intersect-csvs**](mods/misc-utils/.local/bin/intersect-csvs) — Creates CSVs containing only rows that exist in two or more of the given CSVs. For example, given A.csv, B.csv, and C.csv, creates A+B.csv, A+C.csv, B+C.csv, and A+B+C.csv. (I used this in the past to create a custom Google Map of arcades in Tokyo that had my favorite games, which could filter to any combination, e.g. arcades with both _Kancolle_ and _Project Diva_.)
+- [**intersect-csvs**](mods/misc-utils/.local/bin/intersect-csvs) — Creates CSVs containing only rows that exist in two or more of the given CSVs. For example, given A.csv, B.csv, and C.csv, creates A+B.csv, A+C.csv, B+C.csv, and A+B+C.csv.
+  - I used this in the past to create a custom Google Map of arcades in Tokyo that had my favorite games, which could filter to any combination, e.g. arcades with both _Kancolle_ and _Project Diva_.
 - [**mkanimedir**](mods/misc-utils/.local/bin/mkanimedir) — Turns a MAL link and a bunch of episodes into a nice folder.
 - [**mkmoviedir**](mods/misc-utils/.local/bin/mkmoviedir) — Like mkanimedir but for an IMDb link.
+- [**normalize**](mods/misc-utils/.local/bin/normalize) — Normalizes Unicode text given on stdin (NFC).
+  - `uconv -x nfc` is buggy and fails to compose several kana+dakuten pairs, such as U+3068 U+3099 (と+゛), despite properly composing others, such as U+304B U+3099 (か+゛). ([ICU-22413](https://unicode-org.atlassian.net/browse/ICU-22413))
 - [**rate**](mods/misc-utils/.local/bin/rate) — Rate-limits lines of text in a pipe.
 - [**sanitize-filename**](mods/misc-utils/.local/bin/sanitize-filename) — Replaces characters invalid in Windows file/directory names with either a space or Unicode lookalikes.
 - [**title-case**](mods/misc-utils/.local/bin/title-case) — Converts text to properly-capitalized title case.
