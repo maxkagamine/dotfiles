@@ -11,7 +11,7 @@ shopt -s inherit_errexit
 
 help() {
   cat <<EOF
-Usage: mkv-compact <path...>
+Usage: mkv-compact [<path...>]
 
 Remuxes each file without any changes, which has the effect of compacting MKVs
 by removing free space left behind by mkvpropedit. This is also good to run
@@ -22,6 +22,9 @@ and mkvmerge can sometimes produce slightly smaller MKVs than libavformat.
 Non-MKVs given as inputs will be converted to MKV (errors if an MKV with the
 same name already exists).
 
+Directories are expanded to contained *.mkv files (non-recursive). If no paths
+are given, the current directory is used.
+
 See also: mkv-clean, mkv-rm-cover
 EOF
 }
@@ -30,24 +33,25 @@ parse_args \
   -h,--help \
   -- "$@"
 
+expand_directories \
+  --glob '*.mkv' --var paths --default . --required -- "${REST[@]}"
+
 tmp=
 trap 'rm -f "$tmp"' EXIT
 
-for f in "${REST[@]}"; do
-
+for path in "${paths[@]}"; do
   tmp=$(mktemp -p . --suffix .mkv)
-  mkv=${f%.*}.mkv
+  mkv=${path%.*}.mkv
 
-  if [[ $f != "$mkv" && -e "$mkv" ]]; then
+  if [[ $path != "$mkv" && -e "$mkv" ]]; then
     throw "\"$mkv\" already exists."
   fi
 
-  mkvmerge -o "$tmp" "$f"
+  mkvmerge -o "$tmp" "$path"
 
   if command -v recycle &>/dev/null; then
-    recycle --rm "$f"
+    recycle --rm "$path"
   fi
 
   mv "$tmp" "$mkv"
-
 done
