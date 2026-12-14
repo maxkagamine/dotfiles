@@ -1,3 +1,7 @@
 saveExact: true
 updateNotifier: false
 virtualStoreType: global
+
+# Bug in pnpm: even with the global virtual store enabled, it still tries to use /mnt/c/.pnpm-store when a project is on
+# the Windows filesystem (the old method used hardlinks in each project). Specifying storeDir explicitly prevents this.
+storeDir: ~/.local/share/pnpm/store
