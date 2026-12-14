@@ -1,5 +1,5 @@
 ifdef PARU
 bash::
 	$(PRINT)
-	$(PARU) bash-completion
+	$(PARU) bash-completion bash-complete-alias
 endif

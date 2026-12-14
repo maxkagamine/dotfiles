@@ -83,15 +83,9 @@ fixup() { # [<commit>]
 
 # shellcheck source=/dev/null
 if . /usr/share/bash-completion/completions/git 2>/dev/null; then
-  __git_complete g __git_main
   __git_complete gb _git_branch
-  __git_complete gco _git_checkout
   __git_complete gcol _git_checkout
-  __git_complete gd _git_diff
   __git_complete gg _git_commit
-  __git_complete gl _git_log
-  __git_complete gpl _git_pull
-  __git_complete gr _git_rebase
 fi
 
 # Some formatters & linters (like oxfmt/oxlint) don't respect the global

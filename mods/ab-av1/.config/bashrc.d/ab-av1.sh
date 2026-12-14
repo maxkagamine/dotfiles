@@ -53,6 +53,8 @@ alias ab-encode-av1="ab-av1 auto-encode $_AB_AV1_ARGS"
 
 unset _AB_VMAF_ARGS _AB_BASE_ARGS _AB_HEVC_ARGS _AB_AV1_ARGS
 
+# complete-alias should cover this, but ab-av1's completions are currently
+# broken due to a bug in clap: https://github.com/clap-rs/clap/issues/6386
 complete -f -W '--reference --distorted' ab-vmaf
 complete -f -W '
   --acodec

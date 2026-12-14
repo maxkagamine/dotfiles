@@ -188,3 +188,16 @@ for mod in ~/.config/bashrc.d/*.sh; do
   # shellcheck disable=SC1090
   . "$mod"
 done
+
+# Set up tab completion for aliases
+# shellcheck source=/dev/null
+if . /usr/share/bash-complete-alias/complete_alias 2>/dev/null; then
+  for a in "${!BASH_ALIASES[@]}"; do
+    # complete-alias breaks on aliases with backslashes. gb (git branch-fzf) and
+    # gcol (git checkout-latest) are also excluded since the git mod completes
+    # them as `git branch` and `git checkout` respectively.
+    if [[ ! $a =~ ^(tsv|x|xx|gb|gcol)$ ]]; then
+      complete -F _complete_alias "$a"
+    fi
+  done
+fi
