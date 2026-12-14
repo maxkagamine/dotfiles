@@ -22,4 +22,7 @@ ifeq "$(shell command -v pnpm 2>/dev/null)" ""
 else
 	pnpm self-update
 endif
+	mkdir -p ~/.local/share/bash-completion/completions
+	pnpm completion bash > ~/.local/share/bash-completion/completions/pnpm
+	ln -sf pnpm ~/.local/share/bash-completion/completions/pn
 
