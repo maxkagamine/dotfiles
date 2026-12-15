@@ -3,10 +3,6 @@
 #
 # shellcheck shell=bash disable=SC2139
 
-# TODO: Install ab-av1 automatically from AUR.
-# Also requires vmaf-git from AUR:
-# https://github.com/alexheretic/ab-av1/issues/374#issuecomment-5245398705
-
 # HEVC encoder version 4.3
 # SVT-AV1 Encoder Lib v4.2.0
 #
