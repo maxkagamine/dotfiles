@@ -3,7 +3,10 @@ jpeg-tools::
 ifndef PARU
 	$(error jpeg-tools install requires paru)
 endif
-# libjpeg-turbo provides jpegtran. jpegli-git comes from AUR.
-# Both libjxl and libjpeg-turbo are indirect deps of ffmpeg & mediainfo, but I
-# want to make them explicit.
-	$(PARU) libjxl libjpeg-turbo jpegli-git
+# libjxl provides cjxl, and libjpeg-turbo provides jpegtran. Both are indirect
+# dependencies of ffmpeg & mediainfo, but I wanted to make them explicit.
+#
+# jpegli-git comes from AUR and provides cjpegli. Clearing DevelSuffixes
+# prevents paru from re-cloning the repo & all its deps to check for an update
+# (since it's a -git package), as the system upgrade will have done so already.
+	$(PARU) --develsuffixes= libjxl libjpeg-turbo jpegli-git
