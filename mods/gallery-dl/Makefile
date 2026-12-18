@@ -14,13 +14,12 @@
 # https://codeberg.org/mikf/gallery-dl/issues/7
 # https://codeberg.org/mikf/gallery-dl/pulls/28
 
-GALLERY_DL_SITE_PACKAGES=$(shell ~/.local/share/pipx/venvs/gallery-dl/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
-
 gallery-dl:: python json-tools # mangadex-covers script uses jq
 	$(PRINT)
 	pipx install -f git+https://codeberg.org/mikf/gallery-dl
 	pipx inject -f gallery-dl curl_cffi
-	curl -fsSL 'https://codeberg.org/HumanManFromEarth/gallery-dl/raw/branch/feat/fanbox-curl_cffi/gallery_dl/extractor/curl_cffi_shim.py' \
-		-o '$(GALLERY_DL_SITE_PACKAGES)/gallery_dl/extractor/curl_cffi_shim.py'
-	curl -fsSL 'https://codeberg.org/HumanManFromEarth/gallery-dl/raw/branch/feat/fanbox-curl_cffi/gallery_dl/extractor/fanbox.py' \
-		-o '$(GALLERY_DL_SITE_PACKAGES)/gallery_dl/extractor/fanbox.py'
+	GALLERY_DL_SITE_PACKAGES=$$(~/.local/share/pipx/venvs/gallery-dl/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))') && \
+		curl -fsSL 'https://codeberg.org/HumanManFromEarth/gallery-dl/raw/branch/feat/fanbox-curl_cffi/gallery_dl/extractor/curl_cffi_shim.py' \
+			-o "$$GALLERY_DL_SITE_PACKAGES/gallery_dl/extractor/curl_cffi_shim.py" && \
+		curl -fsSL 'https://codeberg.org/HumanManFromEarth/gallery-dl/raw/branch/feat/fanbox-curl_cffi/gallery_dl/extractor/fanbox.py' \
+			-o "$$GALLERY_DL_SITE_PACKAGES/gallery_dl/extractor/fanbox.py"
