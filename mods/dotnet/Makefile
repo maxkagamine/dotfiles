@@ -3,4 +3,4 @@ dotnet::
 ifndef PARU
 	$(error dotnet install requires paru)
 endif
-	$(PARU) dotnet-sdk
+	$(PARU) dotnet-sdk dotnet-runtime-10.0
